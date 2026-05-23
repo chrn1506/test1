@@ -1,0 +1,69 @@
+.table-page {
+  min-height: 100vh;
+  padding: 24px 16px;
+  box-sizing: border-box;
+}
+
+.status-msg {
+  text-align: center;
+  font-size: 18px;
+  margin-top: 40px;
+}
+
+.status-msg.error {
+  color: #c0392b;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.card {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 20px;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.card-name {
+  font-size: 18px;
+  margin: 0 0 8px;
+}
+
+.card-label {
+  font-size: 12px;
+  color: #666;
+  margin: 0 0 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.card-value {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-family: monospace;
+  font-size: 15px;
+}
+
+.card-id {
+  font-size: 12px;
+  color: #999;
+  margin: 0;
+}
+
+@media (max-width: 480px) {
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    padding: 16px;
+  }
+}

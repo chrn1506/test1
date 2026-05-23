@@ -1,12 +1,9 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component } from '@angular/core';
+import { Verifiable } from './verifiable/verifiable';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
-  templateUrl: './app.html',
-  styleUrl: './app.css'
+  imports: [Verifiable],
+  template: `<app-verifiable />`,
 })
-export class App {
-  protected readonly title = signal('test1');
-}
+export class App {}

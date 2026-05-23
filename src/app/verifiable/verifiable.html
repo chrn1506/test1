@@ -1,0 +1,26 @@
+<section class="table-page">
+  @let credentials = (credentials$ | async) ?? [];
+  @let loading = (loading$ | async) ?? false;
+  @let error = (error$ | async) ?? false;
+
+  @if (loading) {
+    <p class="status-msg" role="status" aria-live="polite">Loading credentials...</p>
+  } @else if (error) {
+    <p class="status-msg error" role="alert">Failed to load credentials. Please try again.</p>
+  } @else if (credentials.length === 0) {
+    <p class="status-msg" role="status">No credentials found.</p>
+  } @else {
+    <div class="card-grid" role="list" aria-label="Credential list">
+      @for (item of credentials; track item.userID) {
+        <article class="card" role="listitem">
+          <h2 class="card-name">{{ item.userName }}</h2>
+          <p class="card-label">Aadhaar</p>
+          <div class="card-value">
+            <app-secure-data-mask [value]="item.maskedValue" />
+          </div>
+          <p class="card-id">ID: {{ item.userID }}</p>
+        </article>
+      }
+    </div>
+  }
+</section>
